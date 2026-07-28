@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "oxc", "jsx-a11y"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }],
+    "jsx-a11y/anchor-is-valid": ["warn", {
+      "components": ["a"],
+      "specialLink": ["href", "to"],
+      "aspects": ["noHref", "invalidHref", "preferButton"]
+    }]
+  }
+}

@@ -1,0 +1,19 @@
+:root {
+  --color-paper: #F6F7F5;
+  --color-ink: #14181C;
+  --color-primary: #1E3A5F;
+  --color-accent: #C4491D;
+  --color-success: #2E7D4F;
+  --color-border: #D8DBD6;
+  --font-display: "Fraunces", serif;
+  --font-body: "Public Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 40px;
+  --space-7: 48px;
+  --space-8: 64px;
+}

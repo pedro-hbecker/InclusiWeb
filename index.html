@@ -1,13 +1,50 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;600;700&family=IBM+Plex+Mono:wght@500;700&family=Nunito:wght@700;800&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>inclusiweb</title>
+    <meta
+      name="description"
+      content="InclusiWeb — página experimental de acessibilidade digital e tecnologias assistivas. TCC de Pedro Henrique Becker."
+    />
+    <title>InclusiWeb — Acessibilidade na prática</title>
   </head>
   <body>
     <div id="root"></div>
+
+    <!--
+      VLibras (API oficial): markup FORA de #root para o React não apagar.
+      O Widget registra a UI em window.onload — deve ser instanciado ANTES do load,
+      não dentro de addEventListener('load') (nesse caso o onload interno nunca roda).
+    -->
+    <div vw class="enabled">
+      <div vw-access-button class="active"></div>
+      <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+      </div>
+    </div>
+    <script src="https://www.vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+      ;(function initVLibras() {
+        if (!window.VLibras || !window.VLibras.Widget) return
+        new window.VLibras.Widget({
+          rootPath: 'https://www.vlibras.gov.br/app/',
+          position: 'BR',
+        })
+        // HMR / navegação: se o load já passou, executa o handler que o Widget acabou de registrar
+        if (document.readyState === 'complete' && typeof window.onload === 'function') {
+          window.onload.call(window)
+        }
+      })()
+    </script>
+
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

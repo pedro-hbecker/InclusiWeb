@@ -37,15 +37,17 @@ export default function ScreenReaderSimulator({ text }) {
 
   return (
     <section aria-labelledby="screen-reader-simulator-title" className="demo-card screen-reader-simulator">
-      <h2 id="screen-reader-simulator-title">Simulador de leitor de tela</h2>
-      <p>Experimente como leitores de tela interpretam o conteúdo usando síntese de voz.</p>
+      <h3 id="screen-reader-simulator-title">Simulador de leitor de tela</h3>
+      <p className="demo-card__hint">
+        Experimente como leitores de tela interpretam o conteúdo usando síntese de voz do navegador.
+      </p>
       {supported ? (
         <div className="screen-reader-controls">
-          <button type="button" onClick={handleSpeak} disabled={speaking}>
-            ▶ Ouvir
+          <button type="button" onClick={handleSpeak} disabled={speaking} aria-pressed={speaking}>
+            Ouvir
           </button>
           <button type="button" onClick={handleStop} disabled={!speaking}>
-            ⏸ Parar
+            Parar
           </button>
         </div>
       ) : (

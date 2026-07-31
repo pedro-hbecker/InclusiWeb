@@ -1,19 +1,36 @@
 :root {
-  --color-paper: #F6F7F5;
-  --color-ink: #14181C;
-  --color-primary: #1E3A5F;
-  --color-accent: #C4491D;
-  --color-success: #2E7D4F;
-  --color-border: #D8DBD6;
-  --font-display: "Fraunces", serif;
-  --font-body: "Public Sans", sans-serif;
-  --font-mono: "IBM Plex Mono", monospace;
+  /* Papel frio (navy-adjacent) — evita o look cream+terracotta genérico */
+  --color-paper: #e9eef3;
+  --color-ink: #12161c;
+  --color-primary: #1e3a5f;
+  --color-primary-deep: #152a45;
+  --color-accent: #c4491d;
+  --color-success: #2a6b48;
+  --color-danger: #a61f1a;
+  --color-border: #c5ced8;
+  --color-muted: #4a5560;
+  --color-surface: #ffffff;
+  --color-surface-soft: #dce4ec;
+  --color-on-primary: #f4f7fb;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Public Sans", system-ui, sans-serif;
+  --font-brand: "Nunito", "Public Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 16px;
   --space-4: 24px;
   --space-5: 32px;
-  --space-6: 40px;
-  --space-7: 48px;
-  --space-8: 64px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 88px;
+  --content-max: 70rem;
+  --body-line-height: 1.65;
+  --body-letter-spacing: normal;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --focus-ring: var(--color-accent);
 }
+

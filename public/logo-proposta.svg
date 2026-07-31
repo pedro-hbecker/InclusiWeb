@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" width="240" height="240">
+  <!-- Proposta de marca InclusiWeb (aguardando aprova��o) -->
+  <rect width="48" height="48" rx="12" fill="#1E3A5F"/>
+  <!-- Anel aberto = inclus�o / acesso -->
+  <path fill="none" stroke="#F6F7F5" stroke-width="3.2" stroke-linecap="round"
+        d="M34.8 13.2a14 14 0 1 0 0 21.6"/>
+  <!-- Pessoa -->
+  <circle cx="24" cy="20" r="3.2" fill="#F6F7F5"/>
+  <path fill="#F6F7F5"
+        d="M24 25c-4.2 0-7.2 2.2-7.2 5.2v1.6h14.4v-1.6c0-3-3-5.2-7.2-5.2z"/>
+  <!-- Ponto de acento = conex�o / web -->
+  <circle cx="36.5" cy="24" r="2.4" fill="#C4491D"/>
+</svg>

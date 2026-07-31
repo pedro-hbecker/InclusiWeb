@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
 import { AccessibilityProvider } from './components/a11y/AccessibilityContext.jsx'
 import AccessibilityToolbar from './components/a11y/AccessibilityToolbar.jsx'
 import SkipLink from './components/layout/SkipLink.jsx'
@@ -10,18 +11,30 @@ import TecnologiasAssistivas from './pages/TecnologiasAssistivas.jsx'
 import Formulario from './pages/Formulario.jsx'
 import SobreProjeto from './pages/SobreProjeto.jsx'
 import useFocusOnRouteChange from './hooks/useFocusOnRouteChange.js'
-import './App.css'
+
+function useDocumentPageAttr() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    const page = pathname === '/' ? 'home' : pathname.replace(/^\//, '') || 'home'
+    document.documentElement.dataset.page = page
+    return () => {
+      delete document.documentElement.dataset.page
+    }
+  }, [pathname])
+}
 
 function AppRoutes() {
   useFocusOnRouteChange()
+  useDocumentPageAttr()
 
   return (
     <>
-      <AccessibilityToolbar />
-      <div id="route-announcer" className="sr-only" aria-live="polite" />
       <SkipLink />
+      <AccessibilityToolbar />
+      <div id="route-announcer" className="sr-only" aria-live="polite" aria-atomic="true" />
       <Header />
-      <main id="conteudo-principal">
+      <main id="conteudo-principal" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/barreiras" element={<Barreiras />} />

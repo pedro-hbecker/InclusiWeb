@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useState } from 'react'
 
 const STORAGE_KEY = 'prefs-acessibilidade'
 const defaultPreferences = {
@@ -14,6 +14,16 @@ function clampFontScale(value) {
   return Number(Math.min(1.6, Math.max(0.8, Number(value.toFixed(1)))).toFixed(1))
 }
 
+function systemPrefersReducedMotion() {
+  if (typeof window === 'undefined' || !window.matchMedia) return false
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+function systemPrefersMoreContrast() {
+  if (typeof window === 'undefined' || !window.matchMedia) return false
+  return window.matchMedia('(prefers-contrast: more)').matches
+}
+
 function loadPreferences() {
   if (typeof window === 'undefined') {
     return defaultPreferences
@@ -21,17 +31,33 @@ function loadPreferences() {
 
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY)
-    if (!stored) return defaultPreferences
+    if (!stored) {
+      return {
+        ...defaultPreferences,
+        reduceMotion: systemPrefersReducedMotion(),
+        highContrast: systemPrefersMoreContrast(),
+      }
+    }
 
     const parsed = JSON.parse(stored)
     return {
       fontScale: clampFontScale(parsed.fontScale ?? 1),
-      highContrast: Boolean(parsed.highContrast),
+      highContrast:
+        typeof parsed.highContrast === 'boolean'
+          ? parsed.highContrast
+          : systemPrefersMoreContrast(),
       extraSpacing: Boolean(parsed.extraSpacing),
-      reduceMotion: Boolean(parsed.reduceMotion),
+      reduceMotion:
+        typeof parsed.reduceMotion === 'boolean'
+          ? parsed.reduceMotion
+          : systemPrefersReducedMotion(),
     }
   } catch {
-    return defaultPreferences
+    return {
+      ...defaultPreferences,
+      reduceMotion: systemPrefersReducedMotion(),
+      highContrast: systemPrefersMoreContrast(),
+    }
   }
 }
 
@@ -48,18 +74,17 @@ function applyRootAttributes(state) {
 export function AccessibilityProvider({ children }) {
   const [preferences, setPreferences] = useState(loadPreferences)
 
+  useLayoutEffect(() => {
+    applyRootAttributes(preferences)
+  }, [preferences])
+
   useEffect(() => {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(preferences))
     } catch {
       // ignore storage errors
     }
-    applyRootAttributes(preferences)
   }, [preferences])
-
-  useEffect(() => {
-    applyRootAttributes(preferences)
-  }, [])
 
   const value = useMemo(
     () => ({
@@ -89,7 +114,7 @@ export function AccessibilityProvider({ children }) {
           ...current,
           reduceMotion: !current.reduceMotion,
         })),
-      resetPreferences: () => setPreferences(defaultPreferences),
+      resetPreferences: () => setPreferences({ ...defaultPreferences }),
     }),
     [preferences],
   )
